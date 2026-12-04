@@ -4,15 +4,16 @@ package.name = pravanshutube
 package.domain = com.pravanshu
 source.dir = .
 source.include_exts = py,kv,png,jpg,json
-version = 0.1.2
+version = 0.1.3
 
-# Fixed: Added urllib3, idna, certifi, charset-normalizer, openssl, sdl2_ttf, sdl2_image, sdl2_mixer, ffpyplayer
-requirements = python3,kivy==2.3.0,requests,urllib3,charset-normalizer,idna,certifi,plyer,pyjnius,openssl,sdl2_ttf,sdl2_image,sdl2_mixer,ffpyplayer
+# Fixed: Removed ffpyplayer (incompatible with FFmpeg 7 / libavcodec/avfft.h removal).
+# Kivy uses Android native MediaPlayer via pyjnius on Android automatically!
+requirements = python3,kivy==2.3.0,requests,urllib3,charset-normalizer,idna,certifi,plyer,pyjnius,openssl,sdl2_ttf,sdl2_image,sdl2_mixer
 
 orientation = portrait
 fullscreen = 0
 
-# Permissions (including Android 13+ READ_MEDIA_VIDEO)
+# Permissions (including Android 13+ READ_MEDIA_VIDEO and Cleartext HTTP support)
 android.permissions = INTERNET,ACCESS_NETWORK_STATE,READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE,READ_MEDIA_VIDEO
 
 # Stable SDK / NDK versions compatible with python-for-android
